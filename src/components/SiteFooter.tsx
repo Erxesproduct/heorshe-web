@@ -50,8 +50,13 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link href="/products?sale=true" className="hover:text-white">
+                {locale === 'mn' ? 'Хямдралтай бараа' : 'Discounted Items'}
+              </Link>
+            </li>
+            <li>
               <Link href="/about" className="hover:text-white">
-                {locale === 'mn' ? '5 салбар & Бидний тухай' : '5 Store Locations & About'}
+                {locale === 'mn' ? 'Бидний тухай' : 'About Us'}
               </Link>
             </li>
           </ul>

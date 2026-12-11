@@ -11,7 +11,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-[1560px] space-y-12 px-4 py-10 sm:px-8 lg:px-10">
       {/* Brand intro */}
       <section className="hs-hero-surface relative overflow-hidden rounded-[2rem] p-8 text-white shadow-xl sm:p-12">
-        <div className="hs-hero-grid pointer-events-none absolute inset-0" />
+        <div className="hs-hero-waves pointer-events-none absolute inset-0" />
         <div className="relative max-w-3xl space-y-4">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1 text-xs font-bold text-[#f3c2b0]">
             <ShieldCheck className="h-4 w-4" />

@@ -30,7 +30,11 @@ export function SiteHeader() {
       href: '/products?category=teething',
       label: locale === 'mn' ? 'Шүдлэгч' : 'Teething',
     },
-    { href: '/about', label: locale === 'mn' ? 'Салбар & Холбоо' : 'Stores & About' },
+    {
+      href: '/products?sale=true',
+      label: locale === 'mn' ? 'Хямдрал' : 'Deals',
+    },
+    { href: '/about', label: locale === 'mn' ? 'Бидний тухай' : 'About Us' },
   ];
 
   return (

@@ -3,56 +3,58 @@
 :root {
   --hs-ink: #1f2a37;
   --hs-ink-soft: #425266;
-  --hs-clay: #c96f53;
-  --hs-clay-dark: #a9563c;
-  --hs-sage: #4a7c73;
-  --hs-cream: #faf7f2;
-  --hs-sand: #f1e9df;
-  --hs-border: #e5dacb;
+  --hs-clay: #d46b4c;
+  --hs-clay-dark: #b35235;
+  --hs-sage: #3f8479;
+  --hs-cream: #fdf8f2;
+  --hs-sand: #f4ebe1;
+  --hs-border: #e6d8c8;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+/* Lively, warm organic baby-care background with pastel glows & gentle botanical/bubble dots (no cube grid) */
 body {
-  background-color: var(--hs-cream);
+  background-color: #fbf5ed;
   background-image:
-    radial-gradient(900px circle at 8% 4%, rgba(201, 111, 83, 0.12), transparent 52%),
-    radial-gradient(820px circle at 92% 14%, rgba(74, 124, 115, 0.12), transparent 50%),
-    radial-gradient(760px circle at 14% 62%, rgba(235, 198, 165, 0.16), transparent 54%),
-    radial-gradient(900px circle at 88% 84%, rgba(31, 42, 55, 0.06), transparent 55%);
-  background-attachment: fixed;
+    radial-gradient(880px circle at 5% 6%, rgba(235, 134, 102, 0.22), transparent 52%),
+    radial-gradient(820px circle at 94% 14%, rgba(63, 132, 121, 0.2), transparent 50%),
+    radial-gradient(780px circle at 12% 54%, rgba(246, 198, 128, 0.22), transparent 52%),
+    radial-gradient(860px circle at 90% 82%, rgba(212, 107, 76, 0.16), transparent 54%),
+    url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 60 Q30 42 60 60 T120 60' stroke='%23d46b4c' stroke-opacity='0.075' stroke-width='1.2'/%3E%3Ccircle cx='28' cy='26' r='3' fill='%233f8479' fill-opacity='0.09'/%3E%3Ccircle cx='92' cy='92' r='4' fill='%23d46b4c' fill-opacity='0.08'/%3E%3Ccircle cx='86' cy='24' r='2' fill='%23e5a24a' fill-opacity='0.14'/%3E%3Cpath d='M24 94 q4 -6 8 0 q4 6 8 0' stroke='%233f8479' stroke-opacity='0.09' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed, fixed, fixed, fixed, scroll;
   color: var(--hs-ink);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
+/* Warm, lively hero surface with organic flowing waves & soft bubbles (replaces cube pattern) */
 .hs-hero-surface {
   background:
-    radial-gradient(580px circle at 12% 16%, rgba(201, 111, 83, 0.3), transparent 56%),
-    radial-gradient(520px circle at 90% 84%, rgba(74, 124, 115, 0.28), transparent 54%),
-    linear-gradient(135deg, #1b2430 0%, #263344 52%, #2f3e4f 100%);
+    radial-gradient(620px circle at 10% 15%, rgba(235, 126, 92, 0.38), transparent 56%),
+    radial-gradient(540px circle at 88% 82%, rgba(79, 179, 162, 0.34), transparent 54%),
+    radial-gradient(420px circle at 52% 10%, rgba(246, 194, 120, 0.2), transparent 52%),
+    linear-gradient(135deg, #1b2735 0%, #243647 48%, #2d4454 100%);
 }
 
-.hs-hero-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 36px 36px;
+.hs-hero-waves {
+  background-image: url("data:image/svg+xml,%3Csvg width='320' height='160' viewBox='0 0 320 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cpath d='M-20 40 C60 10, 120 75, 200 45 C260 22, 300 55, 340 35' stroke='%23ffffff' stroke-opacity='0.075' stroke-width='1.4'/%3E%3Cpath d='M-20 115 C70 85, 140 145, 230 110 C285 88, 310 120, 340 105' stroke='%23f4b39b' stroke-opacity='0.09' stroke-width='1.2'/%3E%3Ccircle cx='58' cy='78' r='16' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='248' cy='38' r='10' stroke='%2399d8cc' stroke-opacity='0.1' stroke-width='1.2'/%3E%3Ccircle cx='168' cy='128' r='5' fill='%23f4b39b' fill-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 160px;
 }
 
-.hs-band-warm {
+.hs-band-deals {
   background:
-    radial-gradient(640px circle at 8% 15%, rgba(201, 111, 83, 0.1), transparent 55%),
-    radial-gradient(680px circle at 92% 85%, rgba(74, 124, 115, 0.1), transparent 55%),
-    linear-gradient(180deg, rgba(244, 237, 228, 0.92) 0%, rgba(250, 247, 242, 0.96) 100%);
+    radial-gradient(640px circle at 8% 15%, rgba(212, 107, 76, 0.16), transparent 55%),
+    radial-gradient(680px circle at 92% 85%, rgba(63, 132, 121, 0.15), transparent 55%),
+    linear-gradient(180deg, rgba(248, 236, 224, 0.92) 0%, rgba(253, 248, 242, 0.96) 100%);
 }
 
 .hs-featured-surface {
   background:
-    radial-gradient(520px circle at 0% 0%, rgba(201, 111, 83, 0.26), transparent 55%),
-    radial-gradient(480px circle at 100% 100%, rgba(74, 124, 115, 0.26), transparent 55%),
-    linear-gradient(135deg, #1e2936 0%, #2a394b 55%, #34475b 100%);
+    radial-gradient(480px circle at 0% 0%, rgba(235, 126, 92, 0.28), transparent 55%),
+    radial-gradient(460px circle at 100% 100%, rgba(79, 179, 162, 0.28), transparent 55%),
+    linear-gradient(135deg, #1d2a38 0%, #283a4c 55%, #324a5e 100%);
 }
 
 .hs-no-scrollbar {
@@ -74,6 +76,19 @@ body {
   }
 }
 
+@keyframes hsFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.04);
+  }
+}
+
 .animate-hs-fade {
   animation: hsFadeUp 0.45s ease-out both;
+}
+
+.animate-hs-float {
+  animation: hsFloat 8s ease-in-out infinite;
 }
