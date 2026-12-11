@@ -14,6 +14,7 @@ function ProductsContent() {
   const router = useRouter();
 
   const initialCategory = searchParams.get('category') || 'all';
+  const saleOnly = searchParams.get('sale') === 'true';
   const [query, setQuery] = useState('');
   const [sortBy, setSortBy] = useState<'featured' | 'price-asc' | 'price-desc'>('featured');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
@@ -21,6 +22,8 @@ function ProductsContent() {
   const setCategory = (slug: string) => {
     if (slug === 'all') {
       router.push('/products');
+    } else if (slug === 'sale') {
+      router.push('/products?sale=true');
     } else {
       router.push(`/products?category=${slug}`);
     }
@@ -29,6 +32,8 @@ function ProductsContent() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = PRODUCTS.filter((p) => {
+      const saleMatch =
+        !saleOnly || Boolean(p.originalPriceMnt && p.originalPriceMnt > p.priceMnt);
       const catMatch =
         initialCategory === 'all' || p.categories.includes(initialCategory);
       const qMatch =
@@ -36,7 +41,7 @@ function ProductsContent() {
         p.name.mn.toLowerCase().includes(q) ||
         p.name.en.toLowerCase().includes(q) ||
         p.sku.toLowerCase().includes(q);
-      return catMatch && qMatch;
+      return saleMatch && catMatch && qMatch;
     });
 
     if (sortBy === 'price-asc') {
@@ -46,7 +51,7 @@ function ProductsContent() {
       return [...list].sort((a, b) => b.priceMnt - a.priceMnt);
     }
     return list;
-  }, [initialCategory, query, sortBy]);
+  }, [initialCategory, saleOnly, query, sortBy]);
 
   return (
     <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-8 lg:px-10">
@@ -106,12 +111,24 @@ function ProductsContent() {
           type="button"
           onClick={() => setCategory('all')}
           className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
-            initialCategory === 'all'
+            initialCategory === 'all' && !saleOnly
               ? 'bg-[#1f2a37] text-white'
               : 'border border-[#e5dacb] bg-white text-[#1f2a37] hover:bg-[#f1e9df]'
           }`}
         >
           {locale === 'mn' ? 'Бүгд' : 'All'} ({PRODUCTS.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setCategory('sale')}
+          className={`cursor-pointer rounded-full px-4 py-2 text-xs font-bold transition ${
+            saleOnly
+              ? 'bg-[#d46b4c] text-white'
+              : 'border border-[#f0c7b7] bg-[#fdf1e8] text-[#b35235] hover:bg-[#fae2d2]'
+          }`}
+        >
+          {locale === 'mn' ? 'Хямдралтай' : 'Discounted'} (
+          {PRODUCTS.filter((p) => p.originalPriceMnt && p.originalPriceMnt > p.priceMnt).length})
         </button>
         {CATEGORIES.map((cat) => {
           const count = PRODUCTS.filter((p) => p.categories.includes(cat.slug)).length;

@@ -109,6 +109,7 @@ export const PRODUCTS: Product[] = [
       "first-solids"
     ],
     "priceMnt": 50000,
+    "originalPriceMnt": 59000,
     "image": "https://cdn.zochil.shop/c59bb9c5-0703-4154-afd2-8b1f2eda8436.jpg",
     "gallery": [
       "https://cdn.zochil.shop/c59bb9c5-0703-4154-afd2-8b1f2eda8436.jpg",
@@ -149,6 +150,7 @@ export const PRODUCTS: Product[] = [
       "newborn"
     ],
     "priceMnt": 82000,
+    "originalPriceMnt": 95000,
     "image": "https://cdn.zochil.shop/8c0544c2-4f94-4854-b0e8-cb082816f11f.png",
     "gallery": [
       "https://cdn.zochil.shop/8c0544c2-4f94-4854-b0e8-cb082816f11f.png",
@@ -190,6 +192,7 @@ export const PRODUCTS: Product[] = [
       "self-feeding"
     ],
     "priceMnt": 102000,
+    "originalPriceMnt": 120000,
     "image": "https://cdn.zochil.shop/b8ccc9cf-04ea-418a-a574-dc862febfc03.jpg",
     "gallery": [
       "https://cdn.zochil.shop/b8ccc9cf-04ea-418a-a574-dc862febfc03.jpg",
@@ -231,6 +234,7 @@ export const PRODUCTS: Product[] = [
       "first-solids"
     ],
     "priceMnt": 98000,
+    "originalPriceMnt": 115000,
     "image": "https://cdn.zochil.shop/6fabbe38-d2ec-49ba-bd9a-01341dfb18bf.png",
     "gallery": [
       "https://cdn.zochil.shop/6fabbe38-d2ec-49ba-bd9a-01341dfb18bf.png",
@@ -271,6 +275,7 @@ export const PRODUCTS: Product[] = [
       "first-solids"
     ],
     "priceMnt": 55000,
+    "originalPriceMnt": 65000,
     "image": "https://cdn.zochil.shop/3152e853-9a61-4ced-ae6f-68bcad49c23b.png",
     "gallery": [
       "https://cdn.zochil.shop/3152e853-9a61-4ced-ae6f-68bcad49c23b.png",
@@ -467,6 +472,7 @@ export const PRODUCTS: Product[] = [
       "newborn"
     ],
     "priceMnt": 145000,
+    "originalPriceMnt": 175000,
     "image": "https://cdn.zochil.shop/5f534c80-c14a-44cb-afff-f960bfe1800a.jpg",
     "gallery": [
       "https://cdn.zochil.shop/5f534c80-c14a-44cb-afff-f960bfe1800a.jpg",
@@ -506,6 +512,7 @@ export const PRODUCTS: Product[] = [
       "first-solids"
     ],
     "priceMnt": 140000,
+    "originalPriceMnt": 168000,
     "image": "https://cdn.zochil.shop/28db0574-ca77-439a-a590-8030b04bed0a.png",
     "gallery": [
       "https://cdn.zochil.shop/28db0574-ca77-439a-a590-8030b04bed0a.png",
@@ -624,6 +631,7 @@ export const PRODUCTS: Product[] = [
       "newborn"
     ],
     "priceMnt": 53000,
+    "originalPriceMnt": 64000,
     "image": "https://cdn.zochil.shop/ca263227-26e8-4822-ae3f-c5db45c27e3c.jpg",
     "gallery": [
       "https://cdn.zochil.shop/ca263227-26e8-4822-ae3f-c5db45c27e3c.jpg",
@@ -704,6 +712,7 @@ export const PRODUCTS: Product[] = [
       "first-solids"
     ],
     "priceMnt": 595000,
+    "originalPriceMnt": 695000,
     "image": "https://cdn.zochil.shop/773f042a-971a-4943-b544-430f2299a383.jpg",
     "gallery": [
       "https://cdn.zochil.shop/773f042a-971a-4943-b544-430f2299a383.jpg",
@@ -785,6 +794,7 @@ export const PRODUCTS: Product[] = [
       "teething"
     ],
     "priceMnt": 88000,
+    "originalPriceMnt": 105000,
     "image": "https://cdn.zochil.shop/b7a18978-b530-4ef1-a1fa-9e9b9e72e647.png",
     "gallery": [
       "https://cdn.zochil.shop/b7a18978-b530-4ef1-a1fa-9e9b9e72e647.png",
