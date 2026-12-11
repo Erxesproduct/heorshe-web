@@ -412,81 +412,74 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="mt-4 grid items-stretch gap-4 lg:grid-cols-12">
-          {/* Compact Special Pick Card */}
-          <div className="hs-featured-surface relative flex flex-col overflow-hidden rounded-2xl border border-[#344659] p-4 text-white shadow-lg lg:col-span-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#d46b4c] px-2.5 py-0.5 text-[10px] font-extrabold text-white">
-                <Star className="h-3 w-3 fill-white" />
-                {locale === 'mn' ? 'ОНЦЛОХ СОНГОЛТ' : 'SPECIAL PICK'}
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {/* Special Pick Card — matches product card proportions cleanly */}
+          <article className="hs-featured-surface group flex flex-col overflow-hidden rounded-2xl border border-[#344659] text-white shadow-lg">
+            <div
+              onClick={() => setSelectedProduct(specialPick)}
+              className="relative aspect-[4/3.8] cursor-pointer overflow-hidden bg-white"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={specialPick.image}
+                alt={specialPick.name[locale]}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#1f2a37]/90 px-2.5 py-0.5 text-[10px] font-extrabold text-[#f4b39b] backdrop-blur-xs">
+                <Star className="h-3 w-3 fill-[#f4b39b]" />
+                {locale === 'mn' ? 'ОНЦЛОХ' : 'SPECIAL PICK'}
               </span>
               {specialPickDiscount && (
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold text-[#99d8cc]">
-                  -{specialPickDiscount}% OFF
+                <span className="absolute right-3 top-3 rounded-full bg-[#d46b4c] px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-xs">
+                  -{specialPickDiscount}%
                 </span>
               )}
             </div>
 
-            <div className="mt-3 flex gap-3.5">
-              <div
+            <div className="flex flex-1 flex-col p-4">
+              <p className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#99d8cc]">
+                <CheckCircle2 className="h-3 w-3 shrink-0" />
+                {locale === 'mn' ? 'BPA-Free Силикон' : 'BPA-Free Silicone'}
+              </p>
+              <h3
                 onClick={() => setSelectedProduct(specialPick)}
-                className="h-28 w-28 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-white/15 bg-white"
+                className="mt-1 line-clamp-2 cursor-pointer text-sm font-extrabold leading-snug text-white group-hover:text-[#f4b39b]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={specialPick.image}
-                  alt={specialPick.name[locale]}
-                  className="h-full w-full object-cover transition duration-500 hover:scale-105"
-                />
-              </div>
+                {specialPick.name[locale]}
+              </h3>
 
-              <div className="min-w-0 flex-1">
-                <h3 className="line-clamp-2 text-base font-extrabold leading-snug">
-                  {specialPick.name[locale]}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-[#d4dde6]">
-                  {specialPick.description[locale]}
-                </p>
-                <div className="mt-2 flex items-center gap-1.5 text-[11px] text-[#99d8cc]">
-                  <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{specialPick.highlights[locale][0]}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/10 pt-3">
-              <div className="flex items-baseline gap-2">
-                <p className="text-lg font-extrabold text-white">
-                  {formatMNT(specialPick.priceMnt)}
-                </p>
-                {specialPick.originalPriceMnt && (
-                  <p className="text-xs text-[#a6b6c6] line-through">
-                    {formatMNT(specialPick.originalPriceMnt)}
+              <div className="mt-auto flex items-end justify-between gap-2 pt-3">
+                <div>
+                  <p className="text-base font-extrabold text-white">
+                    {formatMNT(specialPick.priceMnt)}
                   </p>
-                )}
+                  {specialPick.originalPriceMnt && (
+                    <p className="text-xs text-[#9eb0c2] line-through">
+                      {formatMNT(specialPick.originalPriceMnt)}
+                    </p>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => addToCart(specialPick, 1)}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#f4b39b] px-3.5 py-2 text-xs font-extrabold text-[#1f2a37] transition hover:bg-white"
+                >
+                  <ShoppingBag className="h-3.5 w-3.5" />
+                  {locale === 'mn' ? 'Сагслах' : 'Add'}
+                </button>
               </div>
-
-              <button
-                type="button"
-                onClick={() => addToCart(specialPick, 1)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#f4b39b] px-4 py-1.5 text-xs font-extrabold text-[#1f2a37] shadow-xs transition hover:bg-white"
-              >
-                <ShoppingBag className="h-3.5 w-3.5" />
-                {locale === 'mn' ? 'Сагслах' : 'Add'}
-              </button>
             </div>
-          </div>
+          </article>
 
-          {/* 3 Compact Suggested Products */}
-          <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
-            {suggestedProducts.map((product) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                onQuickView={setSelectedProduct}
-              />
-            ))}
-          </div>
+          {/* 3 Suggested Products */}
+          {suggestedProducts.map((product) => (
+            <ProductCard
+              key={product.id}
+              product={product}
+              onQuickView={setSelectedProduct}
+            />
+          ))}
         </div>
       </section>
 
